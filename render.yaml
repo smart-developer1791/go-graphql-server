@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: go-gql-server
+    env: go
+    plan: free
+    buildCommand: |
+      go mod tidy
+      go build -o app .
+    startCommand: ./app

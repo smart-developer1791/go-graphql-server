@@ -1,0 +1,50 @@
+# ---------------------------
+# User type represents a user in the system
+# ---------------------------
+type User {
+  # Unique ID of the user
+  id: ID!
+
+  # Full name of the user
+  name: String!
+
+  # Email address of the user
+  email: String!
+}
+
+# ---------------------------
+# Message type represents a message sent via mutation
+# ---------------------------
+type Message {
+  # The content of the message
+  message: String!
+
+  # ISO8601 timestamp of when the message was sent
+  timestamp: String!
+}
+
+# ---------------------------
+# Query root type
+# ---------------------------
+type Query {
+  # Simple greeting to test the server
+  hello: String!
+
+  # Returns a list of all users
+  users: [User!]!
+
+  # Returns a single user by ID
+  # Arguments:
+  #   id - the unique ID of the user
+  user(id: ID!): User
+}
+
+# ---------------------------
+# Mutation root type
+# ---------------------------
+type Mutation {
+  # Sends a message and returns it with a timestamp
+  # Arguments:
+  #   message - the content of the message
+  sendMessage(message: String!): Message!
+}

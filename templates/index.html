@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Go GraphQL Server</title>
+
+    <!-- Load GraphiQL CSS for styling the GraphiQL interface -->
+    <link
+      href="https://unpkg.com/graphiql@2.2.0/graphiql.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body style="margin: 0; height: 100vh">
+    <!-- Container for the GraphiQL React app -->
+    <div id="graphiql" style="height: 100vh"></div>
+
+    <!-- Load React library (required by GraphiQL) -->
+    <script src="https://unpkg.com/react@17/umd/react.production.min.js"></script>
+
+    <!-- Load ReactDOM library (required by GraphiQL) -->
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"></script>
+
+    <!-- Load GraphiQL JavaScript library -->
+    <script src="https://unpkg.com/graphiql@2.2.0/graphiql.min.js"></script>
+
+    <script>
+      // Fetcher function: sends GraphQL requests to /graphql endpoint
+      const graphQLFetcher = (graphQLParams) =>
+        fetch("/graphql", {
+          method: "post",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(graphQLParams),
+        }).then((response) => response.json());
+
+      // Render the GraphiQL React component into the container
+      ReactDOM.render(
+        React.createElement(GraphiQL, { fetcher: graphQLFetcher }),
+        document.getElementById("graphiql")
+      );
+    </script>
+  </body>
+</html>
